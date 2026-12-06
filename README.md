@@ -1,11 +1,11 @@
 # Jia Li · 李嘉
 
-我喜欢琢磨人形机器人怎样在行动中作出自己的判断。比如，机器人抱着箱子走向货架，发现过道被挡住了。它会怎样重新选路，又怎样在转身迈步时稳住箱子？我关心移动操作中脚步与双手的配合，也好奇行为基础模型能否帮助机器人在新的情境里组合已有的技能。
+我关注人形机器人在长时程任务中的自主决策，尤其是全身移动操作的反馈如何改变后续计划。落脚和支撑方式会约束机器人能向物体施加的力，物体的反作用力又会影响身体平衡和后续运动。当执行偏离预期时，机器人如何判断局部动作调整是否足够，何时需要重新规划？我关心行为基础模型（BFM）能否从多样的全身交互经验中学到这种判断，帮助机器人在新任务中自主选择和组合技能。
 
 <details>
 <summary>Read in English</summary>
 
-I’m interested in how agentic humanoids make decisions on the move. If a robot carrying a box to a shelf finds the aisle blocked, how does it choose a new route and turn while keeping the box steady? That coordination of footwork and grip draws me to loco-manipulation. I’m curious whether behavioral foundation models can help the robot combine familiar skills in situations it hasn’t practiced.
+I’m interested in how agentic humanoids use feedback from whole-body loco-manipulation to make decisions over long horizons. A robot’s stance constrains the forces it can apply to an object, and the forces acting back on the robot affect its balance and its next movement. When execution departs from the plan, how can the robot tell whether adjusting its current motion is enough or it needs to replan? I want to understand whether behavioral foundation models (BFMs) can learn this judgment from diverse whole-body interactions and help robots select and compose skills for unfamiliar tasks.
 
 </details>
 
