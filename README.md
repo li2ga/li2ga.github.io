@@ -16,4 +16,6 @@ My research interests are agentic humanoids, loco-manipulation, and behavioral f
 
 Homepage design credits go to [Haoran Geng](https://geng-haoran.github.io/) and [Jon Barron](https://jonbarron.info/). The university mark and map artwork come from [HUST](https://vi.hust.edu.cn/jcbf/bzgf/xhgf.htm) and [Natural Earth](https://github.com/nvkelso/natural-earth-vector).
 
+If you reuse, adapt or quote my work, please credit [Jia Li](https://li2ga.github.io/) with a link to this homepage.
+
 </details>
