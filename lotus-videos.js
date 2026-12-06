@@ -77,7 +77,7 @@
     } catch (_) { unavailable = true; gl = null; return false; }
   }
   function sources() {
-    return manifest ||= fetch('assets/backgrounds/motion/manifest.json?v=20261111-v1')
+    return manifest ||= fetch('assets/backgrounds/motion/manifest.json?v=107287f58cb4')
       .then(response => { if (!response.ok) throw new Error('Video manifest unavailable'); return response.json(); })
       .then(data => data.videos).catch(error => { manifest = null; throw error; });
   }
@@ -204,7 +204,7 @@
       entries: [...entries.values()].map(entry => ({stage: entry.stage, state: entry.element.dataset.lotusVideoState,
         paints: entry.paints, visible: visible(entry), failed: entry.failed, width: entry.canvas.width, height: entry.canvas.height,
         currentTime: entry.clip?.video.currentTime, duration: entry.clip?.video.duration,
-        paused: entry.clip?.video.paused, source: entry.clip?.source.src, model: entry.clip?.source.model})),
+        paused: entry.clip?.video.paused, source: entry.clip?.source.src})),
       clips: [...clips.values()].map(clip => ({stage: clip.source.stage, ready: clip.ready, failed: clip.failed, paused: clip.video.paused}))}; }
   };
   new MutationObserver(wake).observe(root, {attributes: true, attributeFilter: ['data-art-motion', 'data-background-current', 'data-background-layout']});

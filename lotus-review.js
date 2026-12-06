@@ -43,7 +43,6 @@
       $(id).setAttribute('aria-pressed', String(on));
     }
     $('#cold-controls').hidden = choice !== 'cold';
-    $('#variant-note').textContent = data[choice].note;
     seek.disabled = !selected?.ready;
   }
 

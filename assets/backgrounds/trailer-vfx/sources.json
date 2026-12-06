@@ -1,85 +1,9 @@
 {
-  "method": "Independent reference-guided reconstruction with built-in image_gen. Native RGBA retained in pixel-identical lossless WebP; real-time 2D flow, not a complete 3D simulation. No source footage embedded.",
   "references": [
     {
-      "url": "https://www.youtube.com/watch?v=3dBEJgBg_fc",
+      "title": "《武动乾坤》第七季官方预告",
       "uploader": "Yuewen Animation",
-      "upload_date": "2026-11-12",
-      "observed_times_seconds": [
-        5.7,
-        13.1,
-        29.1,
-        31,
-        47,
-        67
-      ],
-      "use": "Cyan dragon energy; scarlet zither-string fields; gold/red multi-sun spiral; golden branching filaments with character removed; violet vortex with continuous violet interior."
+      "url": "https://www.youtube.com/watch?v=3dBEJgBg_fc"
     }
-  ],
-  "assets": {
-    "violet-vortex": {
-      "size": [
-        1254,
-        1254
-      ],
-      "web": "assets/backgrounds/trailer-vfx/violet-vortex-v2-lossless.webp",
-      "bytes": 1387598,
-      "sha256": "aade62375ffebf43e911e3cf096e37f743106368e6da41b3a82dac19db3177d7",
-      "identical_rgba": true,
-      "native_png_sha256": "eb630d0be807cde163e21a9d1eef914e35729ab7e1ed3cdb28bc8d789b4954d6",
-      "center_alpha_probes": [
-        252,
-        253,
-        253,
-        252,
-        252
-      ],
-      "outside_alpha": 0
-    },
-    "golden-suns": {
-      "size": [
-        1254,
-        1254
-      ],
-      "web": "assets/backgrounds/trailer-vfx/golden-suns-v1-lossless.webp",
-      "bytes": 1900484,
-      "sha256": "ab881b0355f21a16c3af09de2847bcec35973198e76f1f55418ef52598f624b6",
-      "identical_rgba": true,
-      "native_png_sha256": "fc46203da34c4315924de8def884df7187dfdb32d8a3a400c3a61210401c7985"
-    },
-    "golden-filaments": {
-      "size": [
-        1536,
-        1024
-      ],
-      "web": "assets/backgrounds/trailer-vfx/golden-filaments-v1-lossless.webp",
-      "bytes": 1770330,
-      "sha256": "5d7e6d60e518668e82ec9780cedecc0a676038858b0a033f3f99a68a3cd0e714",
-      "identical_rgba": true,
-      "native_png_sha256": "b1eca992fbc4601dd5157ff84dac7215bb4b05c7b25ad374c23305753003adae"
-    },
-    "cyan-dragon": {
-      "size": [
-        1254,
-        1254
-      ],
-      "web": "assets/backgrounds/trailer-vfx/cyan-dragon-v1-lossless.webp",
-      "bytes": 1965638,
-      "sha256": "787c2a591035611dd9c31b37df3391a82d561329d439683a7d1ee3476f58647f",
-      "identical_rgba": true,
-      "native_png_sha256": "4eda68e44e5ad6c64c15431764408c7f4f63ca1812216f43d09ecd28ceca8400"
-    },
-    "scarlet-strings": {
-      "size": [
-        1254,
-        1254
-      ],
-      "web": "assets/backgrounds/trailer-vfx/scarlet-strings-v1-lossless.webp",
-      "bytes": 1755928,
-      "sha256": "7a860a1a2b421b98bf6c14bae966227c3cdf1d928fa64389ebef916db62df82d",
-      "identical_rgba": true,
-      "native_png_sha256": "436997d2b4c281c69ec3b8eb73ff5341e27301d3d4d0005437e350cb2a63da5d"
-    }
-  },
-  "vortex_correction": "The central opening is filled with painted indigo plasma and branching electricity; transparency remains outside the flame silhouette. Static and moving versions share this corrected source."
+  ]
 }
