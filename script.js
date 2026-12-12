@@ -183,7 +183,7 @@
   }
 
   const backgroundSwitch = document.querySelector(".background-switch");
-  const backgroundScenes = ["trajectory", "ziwei-cinematic", "ganzhi-cinematic", "lotus", "trailer", "xiaoyan-soul", "emperor"];
+  const backgroundScenes = ["trajectory", "ziwei-cinematic", "ganzhi-cinematic", "lotus", "trailer", "xiaoyan-soul", "emperor", "crystal-lotus"];
   const availableBackgrounds = [...backgroundScenes, "lotus-still", "lotus-classic"];
   const wideBackground = window.matchMedia("(min-width: 1041px)");
   const autoBackgroundButton = document.querySelector('[data-background="auto"]');
@@ -546,7 +546,7 @@
     updateLotusLabels();
     updateImageryStatus();
     const motionOptions = document.querySelector('[data-art-motion-options]');
-    if (motionOptions) motionOptions.hidden = !['lotus','trailer','emperor','xiaoyan-soul','ziwei-cinematic','ganzhi-cinematic'].includes(atmosphere?.dataset.backgroundCurrent);
+    if (motionOptions) motionOptions.hidden = !['lotus','trailer','emperor','xiaoyan-soul','ziwei-cinematic','ganzhi-cinematic','crystal-lotus'].includes(atmosphere?.dataset.backgroundCurrent);
     const trailerOptions = document.querySelector('.trailer-options');
     if (trailerOptions) trailerOptions.hidden = atmosphere?.dataset.backgroundCurrent !== 'trailer';
     const emperorLink = document.querySelector('.emperor-preview-link');
@@ -555,6 +555,8 @@
     if (sevenStarLink) sevenStarLink.hidden = atmosphere?.dataset.backgroundCurrent !== 'lotus';
     const soulLink = document.querySelector('.soul-preview-link');
     if (soulLink) soulLink.hidden = atmosphere?.dataset.backgroundCurrent !== 'xiaoyan-soul';
+    const crystalLink = document.querySelector('.crystal-preview-link');
+    if (crystalLink) crystalLink.hidden = atmosphere?.dataset.backgroundCurrent !== 'crystal-lotus';
     const soulOptions = document.querySelector('.soul-options');
     if (soulOptions) soulOptions.hidden = atmosphere?.dataset.backgroundCurrent !== 'xiaoyan-soul';
     if (!autoBackgroundButton) return;

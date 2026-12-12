@@ -105,7 +105,8 @@ strong,h3{font-weight:700}
 .background-switch>summary::-webkit-details-marker{display:none}
 .background-switch>summary::after{content:'⌄';padding-left:7px;color:#a48b70}
 .background-switch[open]>summary{background:#fff8ed}
-.background-options{position:absolute;right:0;top:calc(100% + 7px);width:252px;padding:10px;background:#fff;border:1px solid #eadcc8;border-radius:9px;box-shadow:0 9px 25px #78512413}
+.background-options{position:absolute;right:0;top:calc(100% + 7px);width:252px;max-height:min(78vh,calc(100vh - 76px));overflow-y:auto;overscroll-behavior:contain;padding:10px;background:#fff;border:1px solid #eadcc8;border-radius:9px;box-shadow:0 9px 25px #78512413}
+.background-footer-links{margin:9px 0 0;padding-top:8px;border-top:1px solid #eee6dc;font-size:12px}
 .background-choices{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .background-options button{min-height:36px;padding:7px 6px;color:#775c40;border:1px solid transparent;border-radius:5px;background:#faf8f5;font-size:12px;line-height:1.4}
 .background-options button:hover{background:#fff1dc}
@@ -633,7 +634,7 @@ main>section:not(.about){margin-top:29px}
  .name-font-switch{position:static}
  .name-font-options{right:5px}
  .homepage{padding:10px 6px 0}
- .about{display:flex;flex-direction:column-reverse;gap:0;padding-top:18px;margin-bottom:8px}
+ .about{display:flex;flex-direction:column-reverse;gap:0;padding-top:32px;margin-bottom:8px}
  .portrait{margin:0 auto 6px;padding:0}
  .portrait-frame{width:230px}
  .portrait img{width:100%;max-width:230px;height:auto}
@@ -697,7 +698,7 @@ main>section:not(.about){margin-top:29px}
 .music-panel{width:min(390px,calc(100% - 30px));max-height:90dvh;border:1px solid #e8dac5;border-radius:14px;padding:22px;background:#fffdf8;color:#392f26;box-shadow:0 16px 54px #22190f28}
 .music-panel::backdrop{background:#211b1755}
 .music-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.music-panel h2{font:600 20px/1.2 Georgia,serif;margin:0;border:0}
+.music-panel h2{font:600 20px/1.2 Georgia,serif;margin:0;border:0;text-decoration:none}
 .music-panel button{padding:6px 10px}
 .music-transport{display:flex;align-items:center;justify-content:space-between;gap:7px}
 .music-transport button{min-height:38px;flex:1;padding:6px 5px;font-size:13px;white-space:nowrap}

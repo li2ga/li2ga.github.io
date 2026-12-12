@@ -1,6 +1,6 @@
 # Jia Li · 李嘉
 
-我对具备自主行动能力的人形机器人和移动操作感兴趣，也关注行为基础模型（BFM）。
+我对具备自主决策与行动能力的人形机器人和移动操作感兴趣，也关注行为基础模型（BFM）。
 
 <details>
 <summary>Read in English</summary>
