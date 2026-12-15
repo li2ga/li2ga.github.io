@@ -602,6 +602,11 @@ main>section:not(.about){margin-top:29px}
 .action-hand{font-family:Georgia,serif;font-size:27px;color:#a46a39;line-height:1}
 .visitor-privacy{margin:0!important}
 .visitor-privacy a{color:#8b7562;font-size:11px;text-shadow:none}
+.footer-quote{margin:0 auto 16px;padding:10px 14px;max-width:560px;border-top:1px dashed #e6d7c3;border-bottom:1px dashed #e6d7c3;color:#5f4b37}
+.footer-quote blockquote{margin:0;font-size:12px;line-height:1.55;font-style:italic}
+.footer-quote-author{display:block;margin-top:3px;font-style:normal;font-size:11px;color:#8a725a}
+.footer-quote-next{margin-top:6px;padding:2px 9px;border:1px solid #e6d5be;border-radius:999px;background:#fffaf2;color:#7a5834;font-size:11px;line-height:1.4;transition:background .15s,border-color .15s}
+.footer-quote-next:hover{background:#fff0da;border-color:#d6b48a;color:#9c4a08}
 .skip-link{position:fixed;left:16px;top:-100px;padding:8px 12px;border:1px solid #e46000;background:#fff;z-index:100}
 .skip-link:focus{top:12px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -685,7 +690,7 @@ main>section:not(.about){margin-top:29px}
  .background-switch,.name-font-switch{display:none!important}
  .portrait-decoration,.portrait-style-switch{display:none!important}
  .visitor-statistics{display:none!important}
- .language-switch,.demo-toggle,.celebrate-button,.copy-citation,#effect-layer,.skip-link{display:none!important}
+ .language-switch,.demo-toggle,.celebrate-button,.copy-citation,.footer-quote-next,#effect-layer,.skip-link{display:none!important}
  .homepage{max-width:none}
  .paper,.experience-row,.engineering-row{break-inside:avoid}
  a{color:#000;text-shadow:none}

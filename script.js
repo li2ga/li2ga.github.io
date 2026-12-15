@@ -987,4 +987,20 @@
   try { savedPortraitStyle = localStorage.getItem("jia-li-portrait-style") || "stars"; } catch (_) { /* Keep the original decoration. */ }
   setPortraitStyle(savedPortraitStyle);
   document.querySelectorAll(".portrait-style-switch").forEach(control => { control.hidden = false; });
+
+  const quoteItems = Array.from(document.querySelectorAll("[data-footer-quote-item]"));
+  const quoteNext = document.querySelector("[data-quote-next]");
+  if (quoteItems.length > 1 && quoteNext) {
+    const daySeed = Math.floor(Date.now() / 86400000);
+    let quoteIndex = daySeed % quoteItems.length;
+    const showQuote = idx => {
+      quoteItems.forEach((item, i) => { item.hidden = i !== idx; });
+    };
+    showQuote(quoteIndex);
+    quoteNext.hidden = false;
+    quoteNext.addEventListener("click", () => {
+      quoteIndex = (quoteIndex + 1) % quoteItems.length;
+      showQuote(quoteIndex);
+    });
+  }
 })();
