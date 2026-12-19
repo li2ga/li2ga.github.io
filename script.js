@@ -988,19 +988,52 @@
   setPortraitStyle(savedPortraitStyle);
   document.querySelectorAll(".portrait-style-switch").forEach(control => { control.hidden = false; });
 
+  const quoteBox = document.querySelector(".footer-quote");
   const quoteItems = Array.from(document.querySelectorAll("[data-footer-quote-item]"));
   const quoteNext = document.querySelector("[data-quote-next]");
   if (quoteItems.length > 1 && quoteNext) {
     const daySeed = Math.floor(Date.now() / 86400000);
     let quoteIndex = daySeed % quoteItems.length;
+    let quoteTimer = 0;
+    let quotePaused = false;
+    const QUOTE_INTERVAL_MS = 7500;
     const showQuote = idx => {
       quoteItems.forEach((item, i) => { item.hidden = i !== idx; });
+    };
+    const stopQuoteTimer = () => {
+      if (quoteTimer) { clearInterval(quoteTimer); quoteTimer = 0; }
+    };
+    const startQuoteTimer = () => {
+      stopQuoteTimer();
+      if (quotePaused || document.hidden || reducedMotion.matches) return;
+      quoteTimer = setInterval(() => {
+        quoteIndex = (quoteIndex + 1) % quoteItems.length;
+        showQuote(quoteIndex);
+      }, QUOTE_INTERVAL_MS);
     };
     showQuote(quoteIndex);
     quoteNext.hidden = false;
     quoteNext.addEventListener("click", () => {
       quoteIndex = (quoteIndex + 1) % quoteItems.length;
       showQuote(quoteIndex);
+      startQuoteTimer();
     });
+    if (quoteBox) {
+      quoteBox.addEventListener("pointerenter", () => { quotePaused = true; stopQuoteTimer(); });
+      quoteBox.addEventListener("pointerleave", () => { quotePaused = false; startQuoteTimer(); });
+      quoteBox.addEventListener("focusin", () => { quotePaused = true; stopQuoteTimer(); });
+      quoteBox.addEventListener("focusout", event => {
+        if (!quoteBox.contains(event.relatedTarget)) { quotePaused = false; startQuoteTimer(); }
+      });
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopQuoteTimer();
+      else startQuoteTimer();
+    });
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) stopQuoteTimer();
+      else startQuoteTimer();
+    });
+    startQuoteTimer();
   }
 })();

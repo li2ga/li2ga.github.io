@@ -602,8 +602,10 @@ main>section:not(.about){margin-top:29px}
 .action-hand{font-family:Georgia,serif;font-size:27px;color:#a46a39;line-height:1}
 .visitor-privacy{margin:0!important}
 .visitor-privacy a{color:#8b7562;font-size:11px;text-shadow:none}
-.footer-quote{margin:0 auto 16px;padding:10px 14px;max-width:560px;border-top:1px dashed #e6d7c3;border-bottom:1px dashed #e6d7c3;color:#5f4b37}
+.footer-quote{margin:0 auto 16px;padding:10px 14px;max-width:560px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:1px dashed #e6d7c3;border-bottom:1px dashed #e6d7c3;color:#5f4b37}
 .footer-quote blockquote{margin:0;font-size:12px;line-height:1.65;font-style:italic}
+.footer-quote blockquote:not([hidden]){animation:footer-quote-fade .45s ease both}
+@keyframes footer-quote-fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 .footer-quote blockquote [lang="zh-CN"]{font-style:normal;letter-spacing:.03em}
 .footer-quote-author{display:block;margin-top:3px;font-style:normal;font-size:11px;color:#8a725a}
 .footer-quote-next{margin-top:6px;padding:2px 9px;border:1px solid #e6d5be;border-radius:999px;background:#fffaf2;color:#7a5834;font-size:11px;line-height:1.4;transition:background .15s,border-color .15s}
