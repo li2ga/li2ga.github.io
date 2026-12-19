@@ -13,7 +13,9 @@
 .emperor-fire-back,.emperor-fire-front{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
 .emperor-fire-back{z-index:4}.emperor-fire-front{z-index:11}
 .emperor-ruler{position:absolute;right:max(0px,calc((100vw - 1840px)/2));top:12vh;width:calc((100vw - 860px)/2);max-width:470px;height:min(80vh,860px);isolation:isolate;transform:translate3d(calc(var(--trace-x,0px)*-.48),calc(var(--trace-y,0px)*.52),0)}
-.emperor-ruler-float{position:relative;width:100%;height:100%;transform:rotate(6deg);transform-origin:50% 55%}
+.emperor-ruler-float{position:relative;width:100%;height:100%}
+/* On the homepage the transparent margins can extend beyond the column. */
+.page-atmosphere:not([data-art-scope=gallery]) .emperor-ruler-float{width:min(180%,620px);left:50%;margin-left:max(-90%,-310px)}
 .emperor-ruler-art{position:absolute;inset:0;z-index:2}
 .emperor-ruler-art>img,.emperor-ruler-art>.art-loop-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .emperor-ruler-art>img:not([src]){visibility:hidden}

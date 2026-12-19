@@ -33,33 +33,34 @@
     '#edbf67','#ff455c','#bd7aff','#9bb5e4','#c7faff','#dbd5ff',
     '#c0ad5e','#ffb8ba','#57ccff','#dfb2ff','#ff7543','#a6d27a',
     '#65f5db','#a9e75b','#f7f6ff','#eeac5c','#e6b459'];
-  // Coordinates on the 1024 × 1536 v4 plate. Each path starts a few pixels
-  // inside a bevel, follows a cast ridge and feeds one recessed flame.
-  // Rows are in flame rank order (2–23), so the atlas, color and gait agree.
+  // V5 native pixels (1024 × 1536), in rank order 2–23. Each origin sits
+  // 4–7 px inside the alpha silhouette. Follow the raised metal to the spine.
   const inlays = [
-    [380,909, 'C391 958 430 935 430 957 C432 931 410 936 399 915 Q412 936 423 926 Q425 914 402 898'],
-    [306,153, 'C319 189 359 181 378 209 C378 189 353 184 369 163 C356 165 335 154 344 125 Q363 109 356 96'],
-    [324,235, 'C381 232 367 271 424 284 Q456 295 466 327 C450 280 424 262 409 222 C429 264 478 249 506 310 C506 268 484 261 507 218'],
-    [368,754, 'C380 797 434 767 458 805 Q453 781 471 783 C451 765 433 763 448 744 Q456 736 447 719'],
-    [659,585, 'C645 625 601 604 601 620 C605 604 598 590 620 583 Q632 577 634 560'],
-    [326,320, 'C337 365 403 337 421 358 C400 324 385 344 372 323 Q365 306 351 301'],
-    [343,425, 'C354 453 415 432 433 467 C423 436 378 437 397 412 Q405 404 391 389'],
-    [686,326, 'C680 367 639 332 606 358 C628 338 660 352 662 317 Q649 295 670 275'],
-    [641,812, 'C633 846 598 834 564 851 C585 817 609 828 601 796 Q597 785 609 771'],
-    [712,125, 'C686 89 652 75 621 98 C585 89 608 139 550 130 L516 140 C550 102 490 108 517 67'],
-    [649,698, 'C627 724 570 730 532 761 C540 729 565 725 556 705 Q554 690 580 671'],
-    [388,1018,'C421 1034 453 993 464 1011 C472 1037 406 1005 408 1051 Q405 1078 442 1083'],
-    [361,665, 'C376 703 411 684 433 717 C426 674 388 679 400 655 Q408 643 378 629'],
-    [697,209, 'C685 199 661 213 637 212 C636 186 679 167 653 162 Q632 161 658 147 C687 142 673 121 656 110'],
-    [356,585, 'C375 630 455 607 473 620 C472 598 424 603 439 566 Q441 556 429 544'],
-    [372,819, 'C385 858 431 858 450 858 C432 837 402 834 404 814 Q434 845 420 808 Q425 800 414 794'],
-    [623,994, 'C616 963 581 942 561 968 Q507 985 507 1012 C504 978 521 978 505 945'],
-    [676,443, 'C669 469 636 454 610 478 Q619 450 643 446 C601 459 629 423 641 425 Q653 419 656 409'],
-    [349,500, 'C361 542 400 522 415 532 C403 509 367 524 376 495 Q376 480 361 471'],
-    [629,909, 'C613 937 598 920 574 943 Q592 908 606 905 Q577 922 602 889 Q597 883 611 869'],
-    [618,1075,'Q609 1089 573 1082 C532 1075 526 1089 506 1101 C505 1062 492 1060 506 1033'],
-    [664,519, 'C622 544 575 530 539 540 Q551 513 573 509 C541 522 576 496 564 475']
+    [381,960,'Q398 937 417 925 436 914 438 907 440 901 448 889 457 877 465 877 473 878 505 867'],
+    [388,223,'Q387 210 399 196 411 183 416 183 421 183 425 178 430 174 430 166 431 159 437 153 444 147 449 145 454 144 454 150 454 157 456 159 459 162 495 175'],
+    [382,153,'Q419 111 436 116 454 121 469 107 484 94 498 108 512 123 511 179'],
+    [409,722,'Q428 718 439 706 450 695 458 690 466 685 470 685 474 685 483 674 492 663 500 660 508 657 512 650'],
+    [615,448,'Q598 434 597 411 597 389 588 385 579 381 572 383 566 386 560 385 554 384 549 379 545 374 543 364 542 355 538 351 534 347 535 341 537 336 512 324'],
+    [408,448,'Q426 433 427 426 428 420 426 416 424 413 429 411 435 410 440 397 446 384 455 385 465 386 470 383 476 380 479 376 482 373 480 363 479 354 480 348 482 343 488 337 495 331 499 331 503 331 512 324'],
+    [425,654,'Q428 645 432 645 436 645 448 630 461 616 475 604 490 592 487 581 484 570 487 566 490 563 490 559 490 555 512 544'],
+    [605,316,'Q601 281 591 270 581 260 563 260 545 260 538 253 531 247 522 253 513 259 513 290'],
+    [636,220,'Q637 210 623 195 609 181 603 178 597 176 595 166 593 156 586 151 580 146 575 144 570 143 570 150 570 158 568 160 566 162 563 162 560 162 556 166 552 170 544 169 537 168 529 175'],
+    [642,153,'Q607 112 598 113 590 115 581 112 572 109 567 111 563 114 552 103 541 93 535 93 529 94 520 102 512 111 513 179'],
+    [597,654,'Q556 618 553 611 551 605 545 601 539 598 539 584 540 570 537 566 534 563 534 559 534 555 528 549 523 544 513 545'],
+    [394,807,'Q400 814 406 812 412 811 429 794 446 777 447 769 448 761 457 745 467 730 473 727 479 724 482 725 486 727 512 701'],
+    [609,496,'Q597 453 587 442 578 431 572 432 566 433 567 424 569 415 566 409 563 403 555 395 548 388 533 389 518 391 515 388 512 385 512 376'],
+    [629,807,'Q623 815 616 813 610 811 593 794 577 777 576 769 575 762 570 757 565 752 561 742 558 733 554 729 550 725 538 722 527 720 519 713 512 706 512 701'],
+    [418,316,'Q431 303 427 291 424 279 437 267 450 255 459 255 468 255 473 257 479 260 486 254 494 248 503 258 512 268 512 290'],
+    [616,890,'Q616 881 598 865 581 849 573 839 566 829 562 828 558 827 551 816 544 806 528 799 512 792 511 770'],
+    [414,497,'Q426 470 426 464 426 458 430 454 435 450 447 428 460 407 469 398 478 389 489 390 501 392 512 376'],
+    [643,960,'Q628 938 622 936 617 934 608 926 600 918 594 916 588 915 577 896 567 877 552 876 538 875 524 865'],
+    [430,559,'Q426 496 422 489 419 483 428 462 437 442 441 437 446 432 457 433 469 435 471 437 473 440 500 429'],
+    [613,722,'Q607 718 601 719 595 720 582 706 569 692 559 688 550 685 544 677 539 670 531 666 523 662 512 650'],
+    [407,890,'Q407 882 432 855 458 829 461 828 465 827 465 824 465 821 472 813 480 805 484 805 488 805 495 800 502 795 506 789 511 784 511 770'],
+    [593,559,'Q597 496 601 489 605 483 597 464 589 445 583 438 578 431 567 432 557 434 554 437 552 440 526 430']
   ];
+  // The last relief ends above the dark pearl and its orbit.
+  const reliefBox = {x:350, y:52, width:324, height:928};
   let veins, reliefMask;
   function rulerVeins() {
     if (veins) return veins;
@@ -77,14 +78,14 @@
   function rulerMask() {
     if (reliefMask) return reliefMask;
     const mask=document.createElement('canvas');
-    mask.width=480;mask.height=1140;
+    mask.width=reliefBox.width;mask.height=reliefBox.height;
     const c=mask.getContext('2d',{willReadFrequently:true});
-    c.drawImage(rulerImage,-270,0);
+    c.drawImage(rulerImage,-reliefBox.x,-reliefBox.y);
     try {
       const pixels=c.getImageData(0,0,mask.width,mask.height), rgba=pixels.data;
       for (let i=0;i<rgba.length;i+=4) {
         const hot=Math.max(rgba[i],rgba[i+1],rgba[i+2]);
-        rgba[i+3]*=Math.max(0,Math.min(1,(hot-38)/105));
+        rgba[i+3]*=Math.max(0,Math.min(1,(hot-62)/105));
       }
       c.putImageData(pixels,0,0);
     } catch (_) { /* A file:// preview can still use the intact alpha mask. */ }
@@ -116,7 +117,7 @@
       node.style.opacity = plates.has(node.dataset.flamePlate) && plates.get(node.dataset.flamePlate).complete ? String(.72 + (depth + 1) * .12) : '0';
     });
     body.style.transform = `translateY(${Math.sin(t * .48) * 4}px)`;
-    if (rulerFloat) rulerFloat.style.transform = `translate3d(${Math.sin(t*.27)*3}px,${Math.sin(t*.42+1.3)*9}px,0) rotate(${6+Math.sin(t*.23)*1.4}deg)`;
+    if (rulerFloat) rulerFloat.style.transform = `translate3d(0,${moving()?Math.sin(t*.53)*4:0}px,0)`;
   }
 
   function attach() {
@@ -305,10 +306,10 @@
       // behind the full plate, including snow, lightning and opposing currents.
       const fluid=rulerFrames[(i*3)%Math.max(1,rulerFrames.length)];
       if (fluid) {
-        rulerCtx.globalAlpha=.83;
-        rulerCtx.drawImage(fluid,-68,20-height,136,height);
+        rulerCtx.globalAlpha=.76;
+        rulerCtx.drawImage(fluid,-56,16-height,112,height);
       }
-      rulerCtx.globalAlpha=.59+.25*p.alpha;
+      rulerCtx.globalAlpha=.41+.22*p.alpha;
       const dx=-anchor[0]*width, dy=-(1-anchor[1])*height;
       if (live&&!live.hidden&&live.width) {
         rulerCtx.drawImage(live,dx,dy,width,height);
@@ -318,18 +319,25 @@
       }
       if (fluid) {
         const tint=[3,4,0,1,0,0,4,3,2,2,3,0,4,2,3,0,1,2,1,5,0,0][i];
-        rulerCtx.globalAlpha=p.alpha*(p.rank===2||p.rank===21 ? .28 : .72);
+        rulerCtx.globalAlpha=p.alpha*(p.rank===2||p.rank===21 ? .25 : .52);
         const reach=p.tongueHeight*nh;
-        rulerCtx.drawImage(fluid.tints[tint],-80,12-reach,160,reach);
+        rulerCtx.drawImage(fluid.tints[tint],-62,10-reach,124,reach);
       }
       rulerCtx.restore();
       drawFlameAccents(rulerCtx,p,clock);
       fusedPaints[i]++;
     }
-    // Alpha from the original contour clips every front glint, including the
-    // chamfered corners. The PNG itself is never drawn into a mutable layer.
+    // Fade the back layer below the last swept wings. This keeps the pearl,
+    // engraved grip and open finial clear even when a plume leans inwards.
+    const cutoff=rulerCtx.createLinearGradient(0,962,0,994);
+    cutoff.addColorStop(0,'#0000');
+    cutoff.addColorStop(1,'#000');
+    rulerCtx.globalCompositeOperation='destination-out';
+    rulerCtx.fillStyle=cutoff;
+    rulerCtx.fillRect(0,962,nw,nh-962);
+    // The front layer is clipped to the actual relief, including the waist.
     channelCtx.globalCompositeOperation='destination-in';
-    channelCtx.drawImage(rulerMask(),270,0);
+    channelCtx.drawImage(rulerMask(),reliefBox.x,reliefBox.y);
     rulerCtx.restore();channelCtx.restore();
     rulerPaints++;
   }
@@ -340,11 +348,11 @@
     const duration=1.25+1.10/speed,life=(t/duration+index*.381966)%1;
     const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
     const breath=Math.sin(t*speed*3.1+index*2.75);
-    const height=Math.min(y-14,(rank===9||rank===18?215:178)+24*breath+23*Math.sin(index*1.35));
+    const height=Math.min(y-14,(rank===9||rank===18?186:157)+21*breath+18*Math.sin(index*1.35));
     return {index,rank,side:x>512?1:0,x:x/1024,y:y/1536,
-      width:(160+27*breath+24*Math.cos(index*3.86))/1024,height:height/1536,
+      width:(130+20*breath+17*Math.cos(index*3.86))/1024,height:height/1536,
       duration,life,alpha:smooth(life/.14)*(1-smooth((life-.64)/.36)),
-      tongueHeight:Math.min(y-8,(85+150*smooth(life/.55))*(rank===4?1.25:1))/1536,
+      tongueHeight:Math.min(y-8,(78+129*smooth(life/.55))*(rank===4?1.25:1))/1536,
       color:fusedColors[index],motion:profile?.motion,paints:fusedPaints[index]};
   }
 
@@ -358,11 +366,11 @@
     c.stroke(path);
     c.lineDashOffset=92-(length+92)*p.life;
     c.setLineDash([92,length+100]);
-    c.globalAlpha=.58*p.alpha;
-    c.lineWidth=18;
+    c.globalAlpha=.40*p.alpha;
+    c.lineWidth=13;
     c.stroke(path);
     c.globalAlpha=.82*p.alpha;
-    c.lineWidth=6.5;
+    c.lineWidth=4.6;
     c.stroke(path);
     c.strokeStyle='#fff4d5';
     c.setLineDash([33,length+100]);
@@ -454,7 +462,7 @@
   window.JiaEmperorScene={wake,rulerTongues:t=>Array.from({length:22},(_,i)=>fusedFlame(i,t)),inspect:()=>({selected:selected(),running:!!raf,clock,outerFlames:nodes.length-1,bodyIsEmperorFlame:true,
     plates:plates.size,portraitLoaded:!!portrait.naturalWidth,volume:stage.dataset.volume,volumeFrames:count,volumePaints:paints,metrics,
     ranks:nodes.map(node=>Number(node.dataset.emperorFlame)),coreAnchors:['torso','left-palm','right-palm','robe-hem'],
-    ruler:{revision:'forged-ruler-v4',loaded:!!rulerImage?.naturalWidth,source:rulerImage?.currentSrc,ready:ruler?.dataset.ready,edgeEmitters:inlays.length,fusedRanks:Array.from({length:22},(_,i)=>i+2),fusion:Array.from({length:22},(_,i)=>fusedFlame(i,clock)),volumeLayer:'22 edge fires with relief-following currents masked by the v4 plate',paints:rulerPaints,phaseFrames:rulerFrames.length,lifetimeSeconds:[1.8,3.1],pose:rulerFloat?.style.transform}})};
+    ruler:{revision:'henggu-ruler-v5',loaded:!!rulerImage?.naturalWidth,source:rulerImage?.currentSrc,ready:ruler?.dataset.ready,edgeEmitters:inlays.length,fusedRanks:Array.from({length:22},(_,i)=>i+2),fusion:Array.from({length:22},(_,i)=>fusedFlame(i,clock)),volumeLayer:'22 edge fires with relief-following currents masked by the v5 plate',paints:rulerPaints,phaseFrames:rulerFrames.length,lifetimeSeconds:[1.8,3.1],pose:rulerFloat?.style.transform}})};
   new MutationObserver(wake).observe(root,{attributes:true,attributeFilter:['data-background-current','data-art-motion','data-art-runtime','class']});
   document.addEventListener('visibilitychange',wake);
   reduced.addEventListener('change',wake);wide.addEventListener('change',wake);
