@@ -198,6 +198,106 @@
       ],
       "source_album": "棋魂 影视原声专辑",
       "source_url": "https://y.qq.com/n/ryqq/songDetail/001YSe8G4DQlJj"
+    },
+    {
+      "key": "bu-wen",
+      "title": "不问 · 王浩然（伴奏）",
+      "source_title": "不问 (伴奏)",
+      "source_artists": [
+        "王浩然"
+      ],
+      "source_album": "不问 (《斗破苍穹剧场版 双帝之战》动画片头曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/002xTtqt4GjGdu"
+    },
+    {
+      "key": "bu-wen-film",
+      "title": "不问 · 王浩然（剧场版音源）",
+      "source_title": "不问",
+      "source_artists": [
+        "王浩然"
+      ],
+      "source_album": "不问 (《斗破苍穹剧场版 双帝之战》动画片头曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/003Mqyhd2pWVYp"
+    },
+    {
+      "key": "yi-wo",
+      "title": "以我 · 张赫煊（伴奏）",
+      "source_title": "以我",
+      "source_artists": [
+        "张赫煊"
+      ],
+      "source_album": "以我 (《斗破苍穹剧场版 双帝之战》动画插曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/000hJPfo36CSxw"
+    },
+    {
+      "key": "yi-wo-film",
+      "title": "以我 · 张赫煊（剧场版音源）",
+      "source_title": "以我",
+      "source_artists": [
+        "张赫煊"
+      ],
+      "source_album": "以我 (《斗破苍穹剧场版 双帝之战》动画插曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/000hJPfo36CSxw"
+    },
+    {
+      "key": "cheng-ye",
+      "title": "骋夜 · 张赫煊（伴奏）",
+      "source_title": "骋夜",
+      "source_artists": [
+        "张赫煊"
+      ],
+      "source_album": "骋夜 (《武动乾坤》第七季动画片头曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/0010fGq20pSl2A"
+    },
+    {
+      "key": "cheng-ye-opening",
+      "title": "骋夜 · 张赫煊（第七季片头曲原唱）",
+      "source_title": "骋夜",
+      "source_artists": [
+        "张赫煊"
+      ],
+      "source_album": "骋夜 (《武动乾坤》第七季动画片头曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/0010fGq20pSl2A"
+    },
+    {
+      "key": "zhe-fu",
+      "title": "蛰伏 · 柯暮卿（伴奏）",
+      "source_title": "蛰伏",
+      "source_artists": [
+        "柯暮卿"
+      ],
+      "source_album": "蛰伏 (《武动乾坤》第七季动画片尾曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/0042qgIQ2P7kPn"
+    },
+    {
+      "key": "zhe-fu-ending",
+      "title": "蛰伏 · 柯暮卿（第七季片尾曲原唱）",
+      "source_title": "蛰伏",
+      "source_artists": [
+        "柯暮卿"
+      ],
+      "source_album": "蛰伏 (《武动乾坤》第七季动画片尾曲)",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/0042qgIQ2P7kPn"
+    },
+    {
+      "key": "guang-ren",
+      "title": "光刃 · 林润欣（伴奏）",
+      "source_title": "光刃 (伴奏)",
+      "source_artists": [
+        "林润欣"
+      ],
+      "source_album": "大主宰 年番2 动漫原声带",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/0044Dxbo0zASFb"
+    },
+    {
+      "key": "guang-ren-ending",
+      "title": "光刃 · 林润欣（大主宰年番2片尾曲原唱）",
+      "source_title": "光刃",
+      "source_artists": [
+        "林润欣"
+      ],
+      "source_album": "大主宰 年番2 动漫原声带",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/002irD4b0zIYn1"
     }
   ]
 }
