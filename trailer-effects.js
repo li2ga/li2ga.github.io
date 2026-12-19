@@ -23,6 +23,44 @@
     return art(p-flow*phase-curl*.009*sin(phase*3.14159265));
   }
   void main(){
+    if(kind>2.5&&kind<3.5){
+      vec2 headPos=vec2(.24,.67);
+      float distHead=length(uv-headPos);
+      // Continuous C-smooth undulation from head through neck and tail (no frozen cutout seam).
+      float bodyAmp=mix(.38,1.,smoothstep(.10,.68,distHead));
+      float arc=(1.-uv.y)*5.8+uv.x*1.4;
+      vec2 headDrift=vec2(sin(time*1.25)*.0055,cos(time*1.55)*.0075);
+      vec2 spineWave=vec2(
+        sin(arc-time*2.15)*.0095+sin(arc*1.7-time*3.1)*.0025,
+        cos(arc*.85-time*1.85)*.0065
+      )*bodyAmp;
+      vec2 p=uv-headDrift-spineWave;
+      vec4 body=art(p);
+      // Soft Gaussian face protection keeps eye/snout crisp while moving coherently with the neck.
+      vec2 fRel=(p-headPos)/vec2(.11,.09);
+      float face=exp(-dot(fRel,fRel));
+      // Flames stream upward-right (matching the painted mane & tail direction) in co-moving space.
+      float n1=noise(p*14.-vec2(time*.55,time*1.15));
+      float n2=noise(p*23.+vec2(-time*.85,time*.65));
+      vec2 fFlow=vec2(.026,.022)+vec2(n1-.5,n2-.5)*.018;
+      float ph=fract(time*.62),ph2=fract(ph+.5),bl=abs(ph-.5)*2.;
+      // Center advection phases around 0 so flames lick outward without shifting the body off its neck.
+      vec4 fa=art(p-fFlow*(ph-.25)-vec2(n2-.5,n1-.5)*.007*sin(ph*3.14159265));
+      vec4 fb=art(p-fFlow*(ph2-.25)-vec2(n2-.5,n1-.5)*.007*sin(ph2*3.14159265));
+      vec4 flame=mix(fa,fb,bl);
+      float softEdge=1.-smoothstep(.50,.96,body.a);
+      float maneZone=smoothstep(.22,.52,p.x)*smoothstep(.58,.86,p.y);
+      float flameTone=smoothstep(.06,.38,body.b-body.r);
+      float flameMix=(1.-face*.92)*clamp(.14+.64*softEdge+.22*maneZone+.16*flameTone*smoothstep(.16,.46,distHead),0.,.78);
+      vec4 result=mix(body,flame,flameMix);
+      float pulse=.5+.5*sin(arc*2.1-time*4.0+n1*2.4);
+      result.rgb*=1.+(.07+.15*flameMix)*(pulse-.35);
+      // Subtle living shimmer on the glowing eye & golden energy veins.
+      float golden=smoothstep(.08,.30,body.r-body.b)*body.a;
+      result.rgb*=1.+.14*golden*pulse;
+      gl_FragColor=vec4(result.rgb/max(result.a,.00001),result.a);
+      return;
+    }
     vec4 base=art(uv);float keep=texture2D(protection,uv).r;
     vec2 d=uv-vec2(.5);float radius=length(d);vec2 tangent=vec2(-d.y,d.x);
     float n=noise(uv*14.-vec2(time*.29,time*1.3));
@@ -30,7 +68,6 @@
     if(kind<.5){flow=tangent*.21-d*.035;}
     else if(kind<1.5){flow=-tangent*.17-d*.04;}
     else if(kind<2.5){flow=vec2(sign(d.x)*(.026+abs(d.x)*.06),.015+abs(d.x)*.02)+vec2(n-.5,0.)*.014;}
-    else if(kind<3.5){flow=vec2(-.025,.048)+tangent*.06+vec2(n-.5,0.)*.025;}
     else{flow=vec2(.035,.027)+vec2(-1.,1.)*(n-.5)*.006;}
     float phase=fract(time*(kind>1.5?.67:.52));
     float other=fract(phase+.5);float blend=abs(phase-.5)*2.;
@@ -52,7 +89,7 @@
   }`;
   const masks={
     vortex:{polygon:[],ellipses:[]},
-    dragon:{polygon:[],ellipses:[[.30,.32,.13,.13]]},
+    dragon:{polygon:[],ellipses:[]},
     strings:{polygon:[],ellipses:[]},
     filaments:{polygon:[],ellipses:[[.5,.685,.025,.032]]},
     suns:{polygon:[],ellipses:[[.148,.335,.063,.055],[.377,.316,.035,.035],[.534,.351,.029,.028],[.837,.312,.061,.063],[.303,.479,.034,.038],[.678,.511,.035,.033],[.363,.661,.036,.032],[.533,.683,.034,.032],[.171,.754,.056,.05],[.791,.805,.052,.052]]}
