@@ -33,6 +33,64 @@
     '#edbf67','#ff455c','#bd7aff','#9bb5e4','#c7faff','#dbd5ff',
     '#c0ad5e','#ffb8ba','#57ccff','#dfb2ff','#ff7543','#a6d27a',
     '#65f5db','#a9e75b','#f7f6ff','#eeac5c','#e6b459'];
+  // Coordinates on the 1024 × 1536 v4 plate. Each path starts a few pixels
+  // inside a bevel, follows a cast ridge and feeds one recessed flame.
+  // Rows are in flame rank order (2–23), so the atlas, color and gait agree.
+  const inlays = [
+    [380,909, 'C391 958 430 935 430 957 C432 931 410 936 399 915 Q412 936 423 926 Q425 914 402 898'],
+    [306,153, 'C319 189 359 181 378 209 C378 189 353 184 369 163 C356 165 335 154 344 125 Q363 109 356 96'],
+    [324,235, 'C381 232 367 271 424 284 Q456 295 466 327 C450 280 424 262 409 222 C429 264 478 249 506 310 C506 268 484 261 507 218'],
+    [368,754, 'C380 797 434 767 458 805 Q453 781 471 783 C451 765 433 763 448 744 Q456 736 447 719'],
+    [659,585, 'C645 625 601 604 601 620 C605 604 598 590 620 583 Q632 577 634 560'],
+    [326,320, 'C337 365 403 337 421 358 C400 324 385 344 372 323 Q365 306 351 301'],
+    [343,425, 'C354 453 415 432 433 467 C423 436 378 437 397 412 Q405 404 391 389'],
+    [686,326, 'C680 367 639 332 606 358 C628 338 660 352 662 317 Q649 295 670 275'],
+    [641,812, 'C633 846 598 834 564 851 C585 817 609 828 601 796 Q597 785 609 771'],
+    [712,125, 'C686 89 652 75 621 98 C585 89 608 139 550 130 L516 140 C550 102 490 108 517 67'],
+    [649,698, 'C627 724 570 730 532 761 C540 729 565 725 556 705 Q554 690 580 671'],
+    [388,1018,'C421 1034 453 993 464 1011 C472 1037 406 1005 408 1051 Q405 1078 442 1083'],
+    [361,665, 'C376 703 411 684 433 717 C426 674 388 679 400 655 Q408 643 378 629'],
+    [697,209, 'C685 199 661 213 637 212 C636 186 679 167 653 162 Q632 161 658 147 C687 142 673 121 656 110'],
+    [356,585, 'C375 630 455 607 473 620 C472 598 424 603 439 566 Q441 556 429 544'],
+    [372,819, 'C385 858 431 858 450 858 C432 837 402 834 404 814 Q434 845 420 808 Q425 800 414 794'],
+    [623,994, 'C616 963 581 942 561 968 Q507 985 507 1012 C504 978 521 978 505 945'],
+    [676,443, 'C669 469 636 454 610 478 Q619 450 643 446 C601 459 629 423 641 425 Q653 419 656 409'],
+    [349,500, 'C361 542 400 522 415 532 C403 509 367 524 376 495 Q376 480 361 471'],
+    [629,909, 'C613 937 598 920 574 943 Q592 908 606 905 Q577 922 602 889 Q597 883 611 869'],
+    [618,1075,'Q609 1089 573 1082 C532 1075 526 1089 506 1101 C505 1062 492 1060 506 1033'],
+    [664,519, 'C622 544 575 530 539 540 Q551 513 573 509 C541 522 576 496 564 475']
+  ];
+  let veins, reliefMask;
+  function rulerVeins() {
+    if (veins) return veins;
+    const measure = document.createElementNS('http://www.w3.org/2000/svg','path');
+    veins = inlays.map(([x,y,curve]) => {
+      const d = 'M'+x+' '+y+curve;
+      measure.setAttribute('d',d);
+      return {path:new Path2D(d),length:measure.getTotalLength()};
+    });
+    return veins;
+  }
+
+  // Build once at native resolution. Suppress light in the recessed iron
+  // while letting the polished ridges and colored fissures conduct it.
+  function rulerMask() {
+    if (reliefMask) return reliefMask;
+    const mask=document.createElement('canvas');
+    mask.width=480;mask.height=1140;
+    const c=mask.getContext('2d',{willReadFrequently:true});
+    c.drawImage(rulerImage,-270,0);
+    try {
+      const pixels=c.getImageData(0,0,mask.width,mask.height), rgba=pixels.data;
+      for (let i=0;i<rgba.length;i+=4) {
+        const hot=Math.max(rgba[i],rgba[i+1],rgba[i+2]);
+        rgba[i+3]*=Math.max(0,Math.min(1,(hot-38)/105));
+      }
+      c.putImageData(pixels,0,0);
+    } catch (_) { /* A file:// preview can still use the intact alpha mask. */ }
+    reliefMask=mask;
+    return mask;
+  }
   let raf = 0, clock = 0, last = 0, lastPaint = 0, loading = false;
   let volumeBytes, volumePending, decoder, decoding = false, count = 0, frameIndex = -1, paints = 0;
   const intersections = new Map([[stage,true],...(ruler?[[ruler,true]]:[])]);
@@ -58,7 +116,7 @@
       node.style.opacity = plates.has(node.dataset.flamePlate) && plates.get(node.dataset.flamePlate).complete ? String(.72 + (depth + 1) * .12) : '0';
     });
     body.style.transform = `translateY(${Math.sin(t * .48) * 4}px)`;
-    if (rulerFloat) rulerFloat.style.transform = `translate3d(${Math.sin(t*.27)*3}px,${Math.sin(t*.42+1.3)*9}px,0) rotate(${11+Math.sin(t*.23)*1.8}deg)`;
+    if (rulerFloat) rulerFloat.style.transform = `translate3d(${Math.sin(t*.27)*3}px,${Math.sin(t*.42+1.3)*9}px,0) rotate(${6+Math.sin(t*.23)*1.4}deg)`;
   }
 
   function attach() {
@@ -167,8 +225,7 @@
         emit(frontCtx,.23,.59,.32,.32);
         emit(frontCtx,.79,.58,.31,.32);
         emit(frontCtx,.49,.91,.62,.23);
-        if (rulerCtx && rulerImage.naturalWidth) prepareRulerPlume(image);
-        paintRulerFire();
+        if (rulerCtx && rulerImage.naturalWidth && intersections.get(ruler)) prepareRulerPlume(image);
         backCtx.globalAlpha=frontCtx.globalAlpha=1;
         frameIndex=next;paints++;
       } finally { image.close(); }
@@ -192,7 +249,11 @@
       const q=Math.max(0,Math.min(1,(heat-.14)/.20));
       rgba[i]=255;rgba[i+1]=94+161*Math.pow(heat,.8);rgba[i+2]=12+220*heat*heat*heat;
       const density=rgba[i+3]/255*q*q*(3-2*q);
-      rgba[i+3]=255*(1-Math.pow(1-density,2.05));
+      // This window cuts through an animated volume. Feather its sides
+      // and root before rotation so adjacent tongues never show a flat cut.
+      const x=(i/4)%214, y=Math.floor(i/(4*214));
+      const edge=Math.min(1,x/46,(213-x)/46,y/16,(224-y)/34);
+      rgba[i+3]=255*(1-Math.pow(1-density,2.05))*edge*edge*(3-2*edge);
     }
     c.putImageData(pixels,0,0);
     // Tint a small shared plume six times, not the full-size target 22 times.
@@ -212,84 +273,121 @@
   }
 
   function paintRulerFire() {
-    if (!rulerCtx || !rulerImage.naturalWidth) return;
-    // Align emission with the contained artwork, rather than the host's box.
-    // All volume fire is behind the complete rigid weapon.
-    const scale=Math.min(rulerArt.clientWidth/1024,rulerArt.clientHeight/1536);
-    const iw=1024*scale,ih=1536*scale;
-    const w=Math.max(1,Math.ceil(rulerArt.clientWidth*devicePixelRatio));
-    const h=Math.max(1,Math.ceil(rulerArt.clientHeight*devicePixelRatio));
-    if (rulerFire.width!==w || rulerFire.height!==h) {rulerFire.width=w;rulerFire.height=h;}
-    rulerCtx.clearRect(0,0,w,h);
-    const ox=(w-iw*devicePixelRatio)/2,oy=(h-ih*devicePixelRatio)/2;
-    if (rulerChannels.width!==w || rulerChannels.height!==h) {rulerChannels.width=w;rulerChannels.height=h;}
-    channelCtx.clearRect(0,0,w,h);
-    rulerCtx.save();channelCtx.save();
-    rulerCtx.translate(ox,oy);channelCtx.translate(ox,oy);
-    rulerCtx.scale(iw*devicePixelRatio,ih*devicePixelRatio);
-    channelCtx.scale(iw*devicePixelRatio,ih*devicePixelRatio);
-    for (let i=0;i<22;i++) {
+    if (!rulerCtx || !channelCtx || ruler.dataset.ready!=='true' || !intersections.get(ruler)) return;
+    const nw=rulerImage.naturalWidth, nh=rulerImage.naturalHeight;
+    const w=Math.round(rulerArt.clientWidth*devicePixelRatio);
+    const h=Math.round(rulerArt.clientHeight*devicePixelRatio);
+    if (!w || !h) return;
+    // Reproduce object-fit: contain once for the back fire, metal and inlays.
+    const scale=Math.min(w/nw,h/nh);
+    for (const ctx of [rulerCtx,channelCtx]) {
+      if (ctx.canvas.width!==w || ctx.canvas.height!==h) {ctx.canvas.width=w;ctx.canvas.height=h;}
+      ctx.clearRect(0,0,w,h);
+      ctx.save();
+      ctx.setTransform(scale,0,0,scale,(w-nw*scale)/2,(h-nh*scale)/2);
+    }
+    const paths=rulerVeins();
+    channelCtx.lineCap='round';
+    channelCtx.lineJoin='round';
+    for (let i=0;i<inlays.length;i++) {
       const p=fusedFlame(i,clock),node=nodes[p.rank-1];
-      const live=node?.querySelector('.art-loop-canvas');
+      const [x,y]=inlays[i], sign=p.side?1:-1;
+      drawFusionChannel(channelCtx,paths[i],p);
       const plate=plates.get(node?.dataset.flamePlate);
       if (!plate?.naturalWidth) continue;
+      const live=node.querySelector('.art-loop-canvas');
+      const anchor=profiles()?.[p.rank-1]?.anchor||[.5,.25];
+      const width=p.width*nw, height=p.height*nh;
       rulerCtx.save();
-      rulerCtx.translate(p.x,p.y);
-      // Roots remain welded to the blade. Only the native flame bends, grows
-      // and sheds; no independent orbit or floating icon is introduced here.
-      rulerCtx.rotate(p.side?.22:-.22);
-      const profile=profiles()?.[p.rank-1];
-      const anchor=profile?.anchor||[.5,.25];
-      const width=p.width,height=p.height;
-      rulerCtx.globalAlpha=.88;
-      if (live&&!live.hidden&&live.width) {
-        rulerCtx.drawImage(live,-anchor[0]*width,-(1-anchor[1])*height,width,height);
-      } else {
-        const cell=(p.rank-1)%6;
-        rulerCtx.drawImage(plate,(cell%3)*512,Math.floor(cell/3)*512,512,512,-anchor[0]*width,-(1-anchor[1])*height,width,height);
-      }
-      // A short, finite fluid tongue emerges at the very same hot root.
-      // Its hue supplements, rather than replacing, the distinct native body.
+      rulerCtx.translate(x,y);
+      rulerCtx.rotate(sign*(.27+.17*Math.sin(clock*1.8+i*4.2)+.05*Math.cos(i*3+clock*5)));
+      // Amber contact heat fills the seam. Keep the individual moving silhouettes
+      // behind the full plate, including snow, lightning and opposing currents.
       const fluid=rulerFrames[(i*3)%Math.max(1,rulerFrames.length)];
       if (fluid) {
-        rulerCtx.globalAlpha=p.alpha*(p.rank===2||p.rank===21?.18:.56);
+        rulerCtx.globalAlpha=.83;
+        rulerCtx.drawImage(fluid,-68,20-height,136,height);
+      }
+      rulerCtx.globalAlpha=.59+.25*p.alpha;
+      const dx=-anchor[0]*width, dy=-(1-anchor[1])*height;
+      if (live&&!live.hidden&&live.width) {
+        rulerCtx.drawImage(live,dx,dy,width,height);
+      } else {
+        const cell=(p.rank-1)%6;
+        rulerCtx.drawImage(plate,(cell%3)*512,Math.floor(cell/3)*512,512,512,dx,dy,width,height);
+      }
+      if (fluid) {
         const tint=[3,4,0,1,0,0,4,3,2,2,3,0,4,2,3,0,1,2,1,5,0,0][i];
-        rulerCtx.drawImage(fluid.tints?.[tint]||fluid,-.044,-p.tongueHeight,.088,p.tongueHeight);
+        rulerCtx.globalAlpha=p.alpha*(p.rank===2||p.rank===21 ? .28 : .72);
+        const reach=p.tongueHeight*nh;
+        rulerCtx.drawImage(fluid.tints[tint],-80,12-reach,160,reach);
       }
       rulerCtx.restore();
-      drawFusionChannel(channelCtx,p,clock);
+      drawFlameAccents(rulerCtx,p,clock);
       fusedPaints[i]++;
     }
+    // Alpha from the original contour clips every front glint, including the
+    // chamfered corners. The PNG itself is never drawn into a mutable layer.
+    channelCtx.globalCompositeOperation='destination-in';
+    channelCtx.drawImage(rulerMask(),270,0);
     rulerCtx.restore();channelCtx.restore();
     rulerPaints++;
   }
 
   function fusedFlame(index,t) {
-    const side=index>=11?1:0,row=side?21-index:index;
-    const rank=index+2,profile=profiles()?.[rank-1];
+    const [x,y]=inlays[index],rank=index+2,profile=profiles()?.[rank-1];
     const speed=profile?.speed||1;
     const duration=1.25+1.10/speed,life=(t/duration+index*.381966)%1;
     const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
-    return {index,rank,side,row,x:side?.650:.350,y:.108+row*.052,
-      width:.225,height:.122+(rank===9||rank===18?.025:0),
+    const breath=Math.sin(t*speed*3.1+index*2.75);
+    const height=Math.min(y-14,(rank===9||rank===18?215:178)+24*breath+23*Math.sin(index*1.35));
+    return {index,rank,side:x>512?1:0,x:x/1024,y:y/1536,
+      width:(160+27*breath+24*Math.cos(index*3.86))/1024,height:height/1536,
       duration,life,alpha:smooth(life/.14)*(1-smooth((life-.64)/.36)),
-      tongueHeight:(.045+.060*smooth(life/.55))*(rank===4?1.25:1),
+      tongueHeight:Math.min(y-8,(85+150*smooth(life/.55))*(rank===4?1.25:1))/1536,
       color:fusedColors[index],motion:profile?.motion,paints:fusedPaints[index]};
   }
 
-  function drawFusionChannel(c,p,t) {
-    const side=p.side?1:-1,phase=(t*.46+p.index*.213)%1;
+  function drawFusionChannel(c,{path,length},p) {
+    // A dim molten bed and a narrow leading edge travel along the very same
+    // relief. The dash gap exceeds the longest path, allowing a clean fade.
     c.save();
-    // Narrow currents follow the forged recess; the opaque spine is never
-    // displaced, erased or covered by a luminous blanket.
-    c.lineWidth=.0018;c.strokeStyle=p.color;c.globalAlpha=.24;
-    c.beginPath();c.moveTo(p.x,p.y);
-    c.bezierCurveTo(p.x-side*.055,p.y+.012,.5+side*.055,p.y-.014,.5+side*.043,p.y-.032);c.stroke();
-    const sx=p.x+(side*.043+.5-p.x)*phase,sy=p.y-.032*phase;
-    const g=c.createRadialGradient(sx,sy,0,sx,sy,.012);
-    g.addColorStop(0,p.color);g.addColorStop(.22,p.color+'b0');g.addColorStop(1,p.color+'00');
-    c.globalAlpha=.7;c.fillStyle=g;c.fillRect(sx-.012,sy-.012,.024,.024);
-    c.translate(p.x+side*.045,p.y-.03);
+    c.strokeStyle=p.color;
+    c.globalAlpha=.11;
+    c.lineWidth=5;
+    c.stroke(path);
+    c.lineDashOffset=92-(length+92)*p.life;
+    c.setLineDash([92,length+100]);
+    c.globalAlpha=.58*p.alpha;
+    c.lineWidth=18;
+    c.stroke(path);
+    c.globalAlpha=.82*p.alpha;
+    c.lineWidth=6.5;
+    c.stroke(path);
+    c.strokeStyle='#fff4d5';
+    c.setLineDash([33,length+100]);
+    c.lineDashOffset-=59;
+    c.globalAlpha=.92*p.alpha;
+    c.lineWidth=3;
+    c.stroke(path);
+    c.restore();
+  }
+
+  function drawFlameAccents(c,p,t) {
+    const side=p.side?1:-1;
+    c.save();
+    const age=(t/(.94+.19*(p.index%4))+p.index*.618)%1;
+    c.translate(p.x*1024,p.y*1536);
+    // A single expelled spark per root, swept outwards as it cools.
+    const reach=Math.min(182,p.y*1536-16);
+    const drift=side*(age*(77+31*Math.sin(p.rank*8))+9*Math.sin(p.rank+age*7));
+    c.globalAlpha=Math.sin(age*Math.PI)*.87;
+    c.strokeStyle=p.index%3?p.color:'#ffd063';
+    c.lineWidth=2.8;
+    c.beginPath();c.moveTo(drift,-age*reach);
+    c.lineTo(drift+side*2,-age*reach-5);c.stroke();
+    c.translate(side*39,-19);
+    c.scale(1024,Math.min(1536,(p.y*1536-24)/.105));
     if(p.rank===11){
       // Local cold plume stays behind the snow, close to its own blade root.
       for(let j=0;j<12;j++){
@@ -327,7 +425,7 @@
     last=now;
     if (now-lastPaint>=1000/24-.5) {
       const start=performance.now();
-      orbit(clock);volumeFrame();
+      orbit(clock);volumeFrame();paintRulerFire();
       const spent=performance.now()-start;
       metrics.ticks++;metrics.totalMs+=spent;metrics.maxMs=Math.max(metrics.maxMs,spent);
       lastPaint=now;
@@ -356,7 +454,7 @@
   window.JiaEmperorScene={wake,rulerTongues:t=>Array.from({length:22},(_,i)=>fusedFlame(i,t)),inspect:()=>({selected:selected(),running:!!raf,clock,outerFlames:nodes.length-1,bodyIsEmperorFlame:true,
     plates:plates.size,portraitLoaded:!!portrait.naturalWidth,volume:stage.dataset.volume,volumeFrames:count,volumePaints:paints,metrics,
     ranks:nodes.map(node=>Number(node.dataset.emperorFlame)),coreAnchors:['torso','left-palm','right-palm','robe-hem'],
-    ruler:{revision:'twenty-two-fused-v1',loaded:!!rulerImage?.naturalWidth,source:rulerImage?.currentSrc,ready:ruler?.dataset.ready,edgeEmitters:22,fusedRanks:Array.from({length:22},(_,i)=>i+2),fusion:Array.from({length:22},(_,i)=>fusedFlame(i,clock)),volumeLayer:'22 native shape-directed fires and finite fluid tongues rooted in blade flanks; narrow front-channel currents and local cold/lightning/dual-flow accents',paints:rulerPaints,phaseFrames:rulerFrames.length,lifetimeSeconds:[1.7,3.1],pose:rulerFloat?.style.transform}})};
+    ruler:{revision:'forged-ruler-v4',loaded:!!rulerImage?.naturalWidth,source:rulerImage?.currentSrc,ready:ruler?.dataset.ready,edgeEmitters:inlays.length,fusedRanks:Array.from({length:22},(_,i)=>i+2),fusion:Array.from({length:22},(_,i)=>fusedFlame(i,clock)),volumeLayer:'22 edge fires with relief-following currents masked by the v4 plate',paints:rulerPaints,phaseFrames:rulerFrames.length,lifetimeSeconds:[1.8,3.1],pose:rulerFloat?.style.transform}})};
   new MutationObserver(wake).observe(root,{attributes:true,attributeFilter:['data-background-current','data-art-motion','data-art-runtime','class']});
   document.addEventListener('visibilitychange',wake);
   reduced.addEventListener('change',wake);wide.addEventListener('change',wake);
