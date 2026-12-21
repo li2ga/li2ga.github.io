@@ -991,21 +991,44 @@
   const quoteBox = document.querySelector(".footer-quote");
   const quoteItems = Array.from(document.querySelectorAll("[data-footer-quote-item]"));
   const quoteNext = document.querySelector("[data-quote-next]");
+  const quoteCounter = document.querySelector("[data-quote-counter]");
+  const quoteProgress = document.querySelector("[data-quote-progress]");
   if (quoteItems.length > 1 && quoteNext) {
     const daySeed = Math.floor(Date.now() / 86400000);
     let quoteIndex = daySeed % quoteItems.length;
     let quoteTimer = 0;
     let quotePaused = false;
     const QUOTE_INTERVAL_MS = 7500;
+    const pad2 = n => String(n).padStart(2, "0");
+    const restartProgress = () => {
+      if (!quoteProgress) return;
+      quoteProgress.classList.remove("is-running");
+      if (quotePaused || document.hidden || reducedMotion.matches) return;
+      void quoteProgress.offsetWidth;
+      quoteProgress.classList.add("is-running");
+    };
+    const setPausedState = paused => {
+      quotePaused = paused;
+      if (quoteBox) quoteBox.dataset.paused = paused ? "true" : "false";
+    };
     const showQuote = idx => {
       quoteItems.forEach((item, i) => { item.hidden = i !== idx; });
+      if (quoteCounter) {
+        quoteCounter.textContent = `${pad2(idx + 1)} / ${pad2(quoteItems.length)}`;
+        quoteCounter.hidden = false;
+      }
+      restartProgress();
     };
     const stopQuoteTimer = () => {
       if (quoteTimer) { clearInterval(quoteTimer); quoteTimer = 0; }
     };
     const startQuoteTimer = () => {
       stopQuoteTimer();
-      if (quotePaused || document.hidden || reducedMotion.matches) return;
+      if (quotePaused || document.hidden || reducedMotion.matches) {
+        if (quoteProgress && (document.hidden || reducedMotion.matches)) quoteProgress.classList.remove("is-running");
+        return;
+      }
+      restartProgress();
       quoteTimer = setInterval(() => {
         quoteIndex = (quoteIndex + 1) % quoteItems.length;
         showQuote(quoteIndex);
@@ -1019,11 +1042,11 @@
       startQuoteTimer();
     });
     if (quoteBox) {
-      quoteBox.addEventListener("pointerenter", () => { quotePaused = true; stopQuoteTimer(); });
-      quoteBox.addEventListener("pointerleave", () => { quotePaused = false; startQuoteTimer(); });
-      quoteBox.addEventListener("focusin", () => { quotePaused = true; stopQuoteTimer(); });
+      quoteBox.addEventListener("pointerenter", () => { setPausedState(true); stopQuoteTimer(); });
+      quoteBox.addEventListener("pointerleave", () => { setPausedState(false); startQuoteTimer(); });
+      quoteBox.addEventListener("focusin", () => { setPausedState(true); stopQuoteTimer(); });
       quoteBox.addEventListener("focusout", event => {
-        if (!quoteBox.contains(event.relatedTarget)) { quotePaused = false; startQuoteTimer(); }
+        if (!quoteBox.contains(event.relatedTarget)) { setPausedState(false); startQuoteTimer(); }
       });
     }
     document.addEventListener("visibilitychange", () => {
