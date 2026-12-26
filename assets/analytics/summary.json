@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T13:07:44.165901+00:00",
+  "generated_at": "2026-12-26T18:06:21.434650+00:00",
   "source": "https://jia-li-website-analytics.yrweexnfqa.chatgpt.site",
   "data": {
-    "pageviews": 241,
-    "visitors": 90,
+    "pageviews": 246,
+    "visitors": 94,
     "countries": [
       {
         "country": "US",
@@ -11,7 +11,7 @@
       },
       {
         "country": "SG",
-        "views": 12
+        "views": 16
       },
       {
         "country": "JP",
@@ -87,6 +87,10 @@
       },
       {
         "country": "AR",
+        "views": 1
+      },
+      {
+        "country": "UA",
         "views": 1
       }
     ],
@@ -189,7 +193,7 @@
       },
       {
         "day": "2026-12-26",
-        "views": 2
+        "views": 7
       }
     ]
   }
