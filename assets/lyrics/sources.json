@@ -298,6 +298,26 @@
       ],
       "source_album": "大主宰 年番2 动漫原声带",
       "source_url": "https://y.qq.com/n/ryqq/songDetail/002irD4b0zIYn1"
+    },
+    {
+      "key": "wang-lin",
+      "title": "王临 · 平安（伴奏）",
+      "source_title": "王临 (伴奏)",
+      "source_artists": [
+        "平安"
+      ],
+      "source_album": "王临（《大主宰年番3》动漫主题曲）",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/000ZOfis4LWeRX"
+    },
+    {
+      "key": "wang-lin-opening",
+      "title": "王临 · 平安（大主宰年番3主题曲原唱）",
+      "source_title": "王临",
+      "source_artists": [
+        "平安"
+      ],
+      "source_album": "王临（《大主宰年番3》动漫主题曲）",
+      "source_url": "https://y.qq.com/n/ryqq/songDetail/004K1Ku43szCqZ"
     }
   ]
 }
