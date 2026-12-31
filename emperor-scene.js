@@ -409,11 +409,6 @@
       const flash=Math.pow(Math.max(0,Math.sin(t*9.7)),9);
       c.globalAlpha=.25+.7*flash;c.strokeStyle='#e5deff';c.lineWidth=.002;
       c.beginPath();for(let j=0;j<9;j++){const y=-j*.010,x=Math.sin(j*17+Math.floor(t*12))*.012; j?c.lineTo(x,y):c.moveTo(0,0);}c.stroke();
-    }else if(p.rank===2||p.rank===21){
-      for(let a=0;a<2;a++){
-        c.strokeStyle=p.rank===2?'#524069':a?'#f9fcff':'#251e38';c.globalAlpha=.8;c.lineWidth=.0023;
-        c.beginPath();for(let j=0;j<24;j++){const u=j/23,angle=u*5.5+t*(p.rank===2?-1.6:1.1)+a*Math.PI,r=(1-u)*.023,x=Math.cos(angle)*r,y=-u*.084; j?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
-      }
     }else if(p.rank===4||p.rank===5||p.rank===20){
       // Gold filaments rise quickly; life/poison sparks branch more slowly.
       for(let j=0;j<5;j++){
